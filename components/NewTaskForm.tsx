@@ -1,26 +1,31 @@
 'use client';
+import { useFormState } from 'react-dom';
 
-import { useState } from 'react';
-
+import { useEffect, useRef } from 'react';
+import { createTask, type FormState } from '@/app/tasks/actions';
+import { SubmitButton } from './SubmitButton';
 export function NewTaskForm() {
-  const [title, setTitle] = useState('');
-  const [added, setAdded] = useState<string[]>([]);
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!title) return;
-    setAdded([...added, title]);
-    setTitle('');
-  }
+    const [state, formAction] = useFormState(createTask, { ok: false, errors: {} } as FormState);
+    const formRef = useRef<HTMLFormElement>(null);
+    useEffect(() => {
+    if (state.ok) formRef.current?.reset();
+  }, [state]);
 
   return (
-    <form onSubmit={handleSubmit}>
+        <form action={formAction} ref={formRef}>
       <label htmlFor="title">Task title</label>
-      <input id="title" value={title} onChange={(e) => setTitle(e.target.value)} />
+      
+                  <input id="title" name="title" aria-describedby="title-error" />
+                  <p id="title-error" role="status" aria-live="polite" className="error">
+        {state.errors.title?.[0]}
+      </p>
       <label htmlFor="note">Note (optional)</label>
-      <input id="note" name="note" />
-      <button>Add task</button>
-      <ul>{added.map((t, i) => <li key={i}>{t}</li>)}</ul>
+            <input id="note" name="note" aria-describedby="note-error" />
+      <p id="note-error" role="status" aria-live="polite" className="error">
+        {state.errors.note?.[0]}
+      </p>
+            <SubmitButton />
+      
     </form>
   );
 }

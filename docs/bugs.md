@@ -1,0 +1,10 @@
+## 7. Bug Notes
+
+| Symptom (what we saw) | Boundary | Cause | Fix | Commit message |
+|---|---|---|---|---|
+| Opening /tasks showed a 500 error and a red error box. | Server to client | `TaskCard.tsx` used `useState` but did not have `'use client'`. Next.js treated it as a Server Component, where hooks cannot be used. | We added `'use client';` as the first line of `components/TaskCard.tsx`. | Fixed before git init (included in the Starter commit) |
+| The task disappeared after pressing F5. The terminal showed only GET requests and no POST. | Browser to server | The form used `onSubmit` and `preventDefault`. Tasks were saved only in `useState`, so the Server Action was not called. | We connected the form to `createTask` using `useFormState` and `action={formAction}`. | Connect form to createTask action and revalidate /tasks |
+| The action did not receive the title. `formData.get('title')` returned null. | Input to schema | The title input did not have a `name` attribute. Forms use `name` to send input values. | We added `name="title"` to the title input. | Connect form to createTask action and revalidate /tasks |
+| The task was saved, but the list did not update. | Store to screen | There was no `revalidatePath` after `store.add`, so the page did not show the latest data. | We added `revalidatePath('/tasks')` after `store.add` in `actions.ts`. | Connect form to createTask action and revalidate /tasks |
+| No error message appeared when the title was empty. | Server to screen | The action returned an error, but `NewTaskForm` did not show `state.errors.title`. | We added `<p className="error">{state.errors.title?.[0]}</p>` under the title input. | Show title error from action state under the title input |
+| The title and note stayed in the inputs after adding a task. | Store to screen | The form was not cleared after the action returned `ok: true`. | We added a `ref` and a `useEffect` to reset the form when `state.ok` is true. | Reset form after a successful add |
