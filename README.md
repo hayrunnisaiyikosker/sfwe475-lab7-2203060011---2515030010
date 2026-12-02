@@ -95,11 +95,10 @@ I tested the project before and after fixing the bugs. I used Pass or Fail for e
 
 | # | Test | Expected Result | Before | After |
 |---|---|---|---|---|
-| 1 | Open `/tasks` with the Console open. | The task list appears without red errors in the Console. | Fail | Pass |
-| 2 | Type "Buy milk" in the title field and press Add task. | "Buy milk" appears in the list. | Fail | Pass |
-| 3 | Press F5 to refresh the page. | "Buy milk" is still in the list. | Fail | Pass |
-| 4 | Leave the title empty and press Add task. | An error message appears next to the title field. | Fail | Pass |
-| 5 | Click a task title in the list. | The detail page shows the task name and a Back link. | Pass | Pass |
-| 6 | Reload `/tasks`. Use only the keyboard to add a task. | The task is added, and all fields and buttons show a visible focus outline. | Pass | Pass |
-
-**Note:** The results above are example values based on the bugs described. Change them if your actual test results are different.
+| 1 | Open `/tasks` with the Console open. | The task list appears without red errors in the Console. | Fail: 500 error , red error box (Bug 1)  | Pass: the list opens with no errors |
+| 2 | Type "Buy milk" in the title field and press Add task. | "Buy milk" appears in the list. | Fail: it only appeared in a fake local list, the server never received it (Bug 2, 3, 4) | Pass: the task appears in the real list |
+| 3 | Press F5 to refresh the page. | "Buy milk" is still in the list. | Fail: the task disappeared after refresh (Bug 2) | Pass: the task is still there because the server stores it |
+| 4 | Leave the title empty and press Add task. | An error message appears next to the title field. | Fail: no message was shown (Bug 5)| Pass: "Title is required" appears under the title input |
+| 5 | Click a task title in the list. | The detail page shows the task name and a Back link. | Pass: the detail page opened correctly once /tasks loaded | Pass: the detail page opens with a Back link. |
+| 6 | Reload `/tasks`. Use only the keyboard to add a task. | The task is added, and all fields and buttons show a visible focus outline. |Pass: Tab and Enter worked and every field and button had a focus outline | Pass: the task is added and every field and button has a focus outline. |
+| 7	| Add a task and check the form. | The title and note fields are empty.	|Fail: The old values stayed in the form (Bug 6). |Pass: The form is cleared after adding a task. |
