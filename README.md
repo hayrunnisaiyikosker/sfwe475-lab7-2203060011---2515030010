@@ -116,3 +116,18 @@ we added app/tasks/loading.tsx. While the tasks are loading, the page shows "Loa
 ### Disable the Button While Saving
 
 Before this change, users could click Add task many times while saving. This could create duplicate tasks. We created `components/SubmitButton.tsx` and used `useFormStatus` to check if the form is saving. The button is disabled and shows "Adding..." while saving. We tested it with a 1500 ms delay and removed the delay after testing.
+
+## Challenge 6.2
+## Test plan
+
+## Test Plan
+
+| Bug | What We Did | Expected Result |
+|---|---|---|
+| Bug 1: 500 error on /tasks | We opened http://localhost:3000/tasks with the Console open. | The task list opens without red errors in the Console. |
+| Bug 2: Task disappears after refresh | We typed "Buy milk", clicked Add task, and pressed F5. | "Buy milk" is still in the list after refreshing. |
+| Bug 3: Title not received by the action | We typed "Buy milk", clicked Add task, and checked the terminal. | The terminal shows `received { title: 'Buy milk', note: '' }` and the task appears in the list. |
+| Bug 4: List does not update after adding | We added "Buy milk" without refreshing the page. | "Buy milk" appears in the list immediately. |
+| Bug 5: No error message for empty title | We left the title empty and clicked Add task. | "Title is required" appears under the title input. |
+| Bug 6: Form not cleared after adding a task | We typed "Buy milk" in the title and "test" in the note, then clicked Add task. | The task is added, and both input fields are empty. |
+
