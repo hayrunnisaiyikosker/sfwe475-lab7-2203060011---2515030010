@@ -83,6 +83,12 @@ Open http://localhost:3000. Useful commands: `npm run typecheck` and `npm run bu
 - Fix: I added an error message under the title input:
 <p className="error">{state.errors.title?.[0]}</p>
 
+6. Bug 6: Form Not Cleared After Adding a Task
+- Reproduce: I added a task, but the title and note fields were not cleared.
+- Boundary: Store to screen.
+- Cause: The task was saved, but the form still showed the old values. The form was not reset after the Server Action returned ok: true.
+- Fix: I added a ref to the form and a useEffect. When state.ok is true, formRef.current?.reset() clears the form.
+
 ## 3. Smoke Test
 
 I tested the project before and after fixing the bugs. I used Pass or Fail for each test.
