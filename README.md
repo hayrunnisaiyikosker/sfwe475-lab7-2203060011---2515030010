@@ -57,8 +57,17 @@ Open http://localhost:3000. Useful commands: `npm run typecheck` and `npm run bu
 - **Cause:** `TaskCard.tsx` uses `useState` but is missing `'use client'`, so Next.js renders as a Server Component, and hooks cannot run there.
 - **Fix:** Added `'use client';`to the `components/TaskCard.tsx`
 
-### Bug 2: Task disappears after refresh
+2. Bug 2: Task disappears after refresh
 - **Boundary:** Browser to server
 - **Cause:** Form used onSubmit + preventDefault and kept tasks in useState, so the Server Action was never called.
 - **Fix:** Connected the form with useFormState(createTask) and action={formAction}.
 
+3. Bug 3: Title not received by the action
+- **Boundary:** Input to schema
+- **Cause:** Title input had no `name` attribute, so FormData did not include it.
+- **Fix:** Added name="title".
+
+4. Bug 4: List not updating after add
+- **Boundary:** Store to screen
+- **Cause:** No revalidatePath after store.add.
+- **Fix:** Added revalidatePath('/tasks').
