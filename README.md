@@ -50,29 +50,36 @@ Open http://localhost:3000. Useful commands: `npm run typecheck` and `npm run bu
 | Form and card (client) | components/ |
 
 
-## lab work
-1. Bug 1: 500 error on /tasks
-- **Reproduce:** Open http://localhost:3000/tasks → red error box / 500
-- **Boundary:** Server to client
-- **Cause:** `TaskCard.tsx` uses `useState` but is missing `'use client'`, so Next.js renders as a Server Component, and hooks cannot run there.
-- **Fix:** Added `'use client';`to the `components/TaskCard.tsx`
+## Lab Work
 
-2. Bug 2: Task disappears after refresh
-- **Boundary:** Browser to server
-- **Cause:** Form used onSubmit + preventDefault and kept tasks in useState, so the Server Action was never called.
-- **Fix:** Connected the form with useFormState(createTask) and action={formAction}.
+1. Bug 1: 500 Error on /tasks
+- Reproduce: I opened /tasks and got a 500 error.
+- Boundary: Server to client.
+- Cause: TaskCard.tsx used useState, but it was missing 'use client'. Next.js treated it as a Server Component. Hooks cannot be used in Server Components.
+- Fix: I added 'use client'; to components/TaskCard.tsx.
 
-3. Bug 3: Title not received by the action
-- **Boundary:** Input to schema
-- **Cause:** Title input had no `name` attribute, so FormData did not include it.
-- **Fix:** Added name="title".
+2. Bug 2: Task Disappears After Refresh
+- Reproduce: I added a task, but it disappeared after I refreshed the page.
+- Boundary: Browser to server.
+- Cause: The form used onSubmit and preventDefault. Tasks were saved only in useState in the browser. The Server Action was not called.
+- Fix: I connected the form to createTask using useFormState and action={formAction}.
 
-4. Bug 4: List not updating after add
-- **Boundary:** Store to screen
-- **Cause:** No revalidatePath after store.add.
-- **Fix:** Added revalidatePath('/tasks').
+3. Bug 3: Title Not Received by the Action
+- Reproduce: I tried to add a task, but the title was not received.
+- Boundary: Input to schema.
+- Cause: The title input did not have a name attribute. Because of this, FormData could not get the title.
+- Fix: I added name="title" to the input.
 
-5. Bug 5: No error message for empty title
-- **Boundary:** Server to screen
-- **Cause:** The action returned errors in state, but NewTaskForm never rendered state.errors.title.
-- **Fix:** Added `<p className="error">{state.errors.title?.[0]}</p>` under the title input.
+4. Bug 4: List Does Not Update After Adding a Task
+- Reproduce: I added a task, but the list did not update.
+- Boundary: Store to screen.
+- Cause: There was no revalidatePath after store.add. The page did not show the latest data.
+- Fix: I added revalidatePath('/tasks') to update the task list.
+
+5. Bug 5: No Error Message for Empty Title
+- Reproduce: I submitted the form without a title, but no error message appeared.
+- Boundary: Server to screen.
+- Cause: The Server Action returned the error, but NewTaskForm did not show state.errors.title.
+- Fix: I added an error message under the title input:
+
+<p className="error">{state.errors.title?.[0]}</p>
