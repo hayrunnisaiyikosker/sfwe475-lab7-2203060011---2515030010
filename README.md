@@ -71,3 +71,8 @@ Open http://localhost:3000. Useful commands: `npm run typecheck` and `npm run bu
 - **Boundary:** Store to screen
 - **Cause:** No revalidatePath after store.add.
 - **Fix:** Added revalidatePath('/tasks').
+
+5. Bug 5: No error message for empty title
+- **Boundary:** Server to screen
+- **Cause:** The action returned errors in state, but NewTaskForm never rendered state.errors.title.
+- **Fix:** Added `<p className="error">{state.errors.title?.[0]}</p>` under the title input.
