@@ -10,7 +10,10 @@ g.__tasks ??= [
 g.__nextId ??= 4;
 
 export const store = {
-  all: async (): Promise<Task[]> => [...g.__tasks!],
+    all: async (): Promise<Task[]> => {
+    await new Promise((r) => setTimeout(r, 1500));
+    return [...g.__tasks!];
+  },
   get: async (id: number): Promise<Task | undefined> => g.__tasks!.find((t) => t.id === id),
   add: async (data: { title: string; note?: string }): Promise<Task> => {
     const task: Task = { id: g.__nextId!++, done: false, ...data };

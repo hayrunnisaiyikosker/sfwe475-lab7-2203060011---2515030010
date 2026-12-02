@@ -108,3 +108,6 @@ We connected each input to its error message using aria-describedby. we also add
 
 ## Stretch 5.2
 We added a check in page.tsx. If there are no tasks, the page shows "No tasks yet. Add your first one." instead of an empty list.
+
+## Stretch 5.3 
+we added app/tasks/loading.tsx. While the tasks are loading, the page shows "Loading tasks...". We tested it with a 1500 ms delay and removed the delay after testing.
