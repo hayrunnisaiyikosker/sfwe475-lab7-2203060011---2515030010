@@ -56,3 +56,10 @@ Open http://localhost:3000. Useful commands: `npm run typecheck` and `npm run bu
 - **Boundary:** Server to client
 - **Cause:** `TaskCard.tsx` uses `useState` but is missing `'use client'`, so Next.js renders as a Server Component, and hooks cannot run there.
 - **Fix:** Added `'use client';`to the `components/TaskCard.tsx`
+
+### Bug 2: Task disappears after refresh
+- **Reproduce:** typed `Buy milk`, pressed Add task, pressed F5 → task gone
+- **Boundary:** Browser to server
+- **Both sides:** Terminal: no POST and no `received` line, only GET /tasks. Network: no request sent on Add task.
+- **Cause:** `NewTaskForm` used `onSubmit` + `preventDefault` and stored tasks in `useState`, so the Server Action was never called.
+- **Fix:** Used `useFormState(createTask, ...)` with `<form action={formAction}>`.
