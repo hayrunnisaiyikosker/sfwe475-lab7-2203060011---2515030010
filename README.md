@@ -103,3 +103,8 @@ I tested the project before and after fixing the bugs. I used Pass or Fail for e
 | 6 | Reload `/tasks`. Use only the keyboard to add a task. | The task is added, and all fields and buttons show a visible focus outline. |Pass: Tab and Enter worked and every field and button had a focus outline | Pass: the task is added and every field and button has a focus outline. |
 | 7	| Add a task and check the form. | The title and note fields are empty.	|Fail: The old values stayed in the form (Bug 6). |Pass: The form is cleared after adding a task. |
 
+## Stretch 5.1
+We connected each input to its error message using aria-describedby. we also added role="status" and aria-live="polite" so screen readers can read the error messages without moving the focus.
+
+## Stretch 5.2
+We added a check in page.tsx. If there are no tasks, the page shows "No tasks yet. Add your first one." instead of an empty list.
