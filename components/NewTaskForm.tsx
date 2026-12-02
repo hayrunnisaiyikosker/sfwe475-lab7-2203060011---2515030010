@@ -9,9 +9,10 @@ export function NewTaskForm() {
   return (
     <form action={formAction}>
       <label htmlFor="title">Task title</label>
-      <p className="error">{state.errors.title?.[0]}</p>
+      
             <input id="title" name="title" />
-      <p className="error">{state.errors.title?.[0]}</p>
+            <p className="error">{state.errors.title?.[0]}</p>
+      
       <label htmlFor="note">Note (optional)</label>
       <input id="note" name="note" />
       <button>Add task</button>
