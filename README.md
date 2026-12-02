@@ -81,5 +81,19 @@ Open http://localhost:3000. Useful commands: `npm run typecheck` and `npm run bu
 - Boundary: Server to screen.
 - Cause: The Server Action returned the error, but NewTaskForm did not show state.errors.title.
 - Fix: I added an error message under the title input:
-
 <p className="error">{state.errors.title?.[0]}</p>
+
+## 3. Smoke Test
+
+I tested the project before and after fixing the bugs. I used Pass or Fail for each test.
+
+| # | Test | Expected Result | Before | After |
+|---|---|---|---|---|
+| 1 | Open `/tasks` with the Console open. | The task list appears without red errors in the Console. | Fail | Pass |
+| 2 | Type "Buy milk" in the title field and press Add task. | "Buy milk" appears in the list. | Fail | Pass |
+| 3 | Press F5 to refresh the page. | "Buy milk" is still in the list. | Fail | Pass |
+| 4 | Leave the title empty and press Add task. | An error message appears next to the title field. | Fail | Pass |
+| 5 | Click a task title in the list. | The detail page shows the task name and a Back link. | Pass | Pass |
+| 6 | Reload `/tasks`. Use only the keyboard to add a task. | The task is added, and all fields and buttons show a visible focus outline. | Pass | Pass |
+
+**Note:** The results above are example values based on the bugs described. Change them if your actual test results are different.

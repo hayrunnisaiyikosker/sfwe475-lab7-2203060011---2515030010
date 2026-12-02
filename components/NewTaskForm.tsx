@@ -1,13 +1,17 @@
 'use client';
-
 import { useFormState } from 'react-dom';
+
+import { useEffect, useRef } from 'react';
 import { createTask, type FormState } from '@/app/tasks/actions';
 export function NewTaskForm() {
     const [state, formAction] = useFormState(createTask, { ok: false, errors: {} } as FormState);
-  
+    const formRef = useRef<HTMLFormElement>(null);
+    useEffect(() => {
+    if (state.ok) formRef.current?.reset();
+  }, [state]);
 
   return (
-    <form action={formAction}>
+        <form action={formAction} ref={formRef}>
       <label htmlFor="title">Task title</label>
       
             <input id="title" name="title" />
