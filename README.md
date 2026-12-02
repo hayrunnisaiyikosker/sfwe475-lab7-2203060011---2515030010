@@ -58,8 +58,7 @@ Open http://localhost:3000. Useful commands: `npm run typecheck` and `npm run bu
 - **Fix:** Added `'use client';`to the `components/TaskCard.tsx`
 
 ### Bug 2: Task disappears after refresh
-- **Reproduce:** typed `Buy milk`, pressed Add task, pressed F5 → task gone
 - **Boundary:** Browser to server
-- **Both sides:** Terminal: no POST and no `received` line, only GET /tasks. Network: no request sent on Add task.
-- **Cause:** `NewTaskForm` used `onSubmit` + `preventDefault` and stored tasks in `useState`, so the Server Action was never called.
-- **Fix:** Used `useFormState(createTask, ...)` with `<form action={formAction}>`.
+- **Cause:** Form used onSubmit + preventDefault and kept tasks in useState, so the Server Action was never called.
+- **Fix:** Connected the form with useFormState(createTask) and action={formAction}.
+
