@@ -102,3 +102,4 @@ I tested the project before and after fixing the bugs. I used Pass or Fail for e
 | 5 | Click a task title in the list. | The detail page shows the task name and a Back link. | Pass: the detail page opened correctly once /tasks loaded | Pass: the detail page opens with a Back link. |
 | 6 | Reload `/tasks`. Use only the keyboard to add a task. | The task is added, and all fields and buttons show a visible focus outline. |Pass: Tab and Enter worked and every field and button had a focus outline | Pass: the task is added and every field and button has a focus outline. |
 | 7	| Add a task and check the form. | The title and note fields are empty.	|Fail: The old values stayed in the form (Bug 6). |Pass: The form is cleared after adding a task. |
+

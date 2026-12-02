@@ -14,11 +14,15 @@ export function NewTaskForm() {
         <form action={formAction} ref={formRef}>
       <label htmlFor="title">Task title</label>
       
-            <input id="title" name="title" />
-            <p className="error">{state.errors.title?.[0]}</p>
-      
+                  <input id="title" name="title" aria-describedby="title-error" />
+                  <p id="title-error" role="status" aria-live="polite" className="error">
+        {state.errors.title?.[0]}
+      </p>
       <label htmlFor="note">Note (optional)</label>
-      <input id="note" name="note" />
+            <input id="note" name="note" aria-describedby="note-error" />
+      <p id="note-error" role="status" aria-live="polite" className="error">
+        {state.errors.note?.[0]}
+      </p>
       <button>Add task</button>
       
     </form>
