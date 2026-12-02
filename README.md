@@ -111,3 +111,8 @@ We added a check in page.tsx. If there are no tasks, the page shows "No tasks ye
 
 ## Stretch 5.3 
 we added app/tasks/loading.tsx. While the tasks are loading, the page shows "Loading tasks...". We tested it with a 1500 ms delay and removed the delay after testing.
+
+## Challenge 6.1
+### Disable the Button While Saving
+
+Before this change, users could click Add task many times while saving. This could create duplicate tasks. We created `components/SubmitButton.tsx` and used `useFormStatus` to check if the form is saving. The button is disabled and shows "Adding..." while saving. We tested it with a 1500 ms delay and removed the delay after testing.

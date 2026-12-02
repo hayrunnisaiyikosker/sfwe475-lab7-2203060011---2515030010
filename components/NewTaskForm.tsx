@@ -3,6 +3,7 @@ import { useFormState } from 'react-dom';
 
 import { useEffect, useRef } from 'react';
 import { createTask, type FormState } from '@/app/tasks/actions';
+import { SubmitButton } from './SubmitButton';
 export function NewTaskForm() {
     const [state, formAction] = useFormState(createTask, { ok: false, errors: {} } as FormState);
     const formRef = useRef<HTMLFormElement>(null);
@@ -23,7 +24,7 @@ export function NewTaskForm() {
       <p id="note-error" role="status" aria-live="polite" className="error">
         {state.errors.note?.[0]}
       </p>
-      <button>Add task</button>
+            <SubmitButton />
       
     </form>
   );
