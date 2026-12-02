@@ -48,3 +48,11 @@ Open http://localhost:3000. Useful commands: `npm run typecheck` and `npm run bu
 | List page | app/tasks/page.tsx |
 | Detail page | app/tasks/[id]/page.tsx |
 | Form and card (client) | components/ |
+
+
+## lab work
+1. Bug 1: 500 error on /tasks
+- **Reproduce:** Open http://localhost:3000/tasks → red error box / 500
+- **Boundary:** Server to client
+- **Cause:** `TaskCard.tsx` uses `useState` but is missing `'use client'`, so Next.js renders as a Server Component, and hooks cannot run there.
+- **Fix:** Added `'use client';`to the `components/TaskCard.tsx`
